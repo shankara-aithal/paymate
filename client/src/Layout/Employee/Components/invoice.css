@@ -1,0 +1,21 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .printable-section,
+  .printable-section * {
+    visibility: visible;
+  }
+
+  .modal-header * {
+    visibility: visible;
+  }
+
+  .printable-section {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

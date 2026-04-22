@@ -1,0 +1,70 @@
+import { Box, Button, Container, Paper, TextField } from "@mui/material";
+import React from "react";
+import PageBanner from "../Components/PageBanner";
+import CustomerTable from "../Components/CustomerTable";
+import { useContext } from "react";
+import { Admin } from "../Context/AdminContext";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { useState } from "react";
+
+export default function Employee() {
+  const { getUsers, userAccounts } = useContext(Admin);
+  const [searchTerm, setSearchTerm] = useState("");
+  useEffect(() => {
+    getUsers("employee");
+  }, []);
+  //   console.log(userAccounts);
+  const filteredAccounts =
+    searchTerm != ""
+      ? userAccounts?.filter((item) =>
+          item?.name.toLowerCase().includes(searchTerm?.toLowerCase())
+        )
+      : userAccounts;
+  return (
+    <div>
+      <Box sx={{ minHeight: "91vh" }}>
+        <Box sx={{ backgroundColor: "white", py: 3 }}>
+          <Container maxWidth="xl">
+            <PageBanner
+              firstTitle={"Home"}
+              secondTitle={"Employees"}
+              secondTitleLink={"/admin/employees"}
+            />
+          </Container>
+        </Box>
+        <Box sx={{ py: 3 }}>
+          <Container maxWidth="xl">
+            <Box
+              sx={{
+                py: 2,
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              <TextField
+                size="small"
+                label="Search Employee"
+                placeholder="search employee by name"
+                type="search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <Button
+                variant="contained"
+                component={Link}
+                to={"/admin/new-user"}
+                color="warning"
+              >
+                Add New
+              </Button>
+            </Box>
+            <CustomerTable userAccounts={filteredAccounts} />
+          </Container>
+        </Box>
+      </Box>
+    </div>
+  );
+}
